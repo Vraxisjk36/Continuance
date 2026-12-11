@@ -18,7 +18,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
+      - name: Verify runner Android SDK
+        run: |
+          echo "$ANDROID_HOME"
+          test -d "$ANDROID_HOME"
+          sdkmanager --list_installed
       - run: npm install
       - run: node tests/rc1-regression.cjs
       - run: if [ ! -d android ]; then npx cap add android; fi
