@@ -15,7 +15,7 @@ let t=a.paradoxRules(seed,stage);assert(a.paradoxCheck({stage,answers:Object.fro
 let d=a.auctionNew(stage);while(d.round<8+stage){let l=a.auctionLot(d),bid=Math.min(d.cash,l.reserve+12);assert(a.auctionPlay(d,bid<l.reserve?0:bid,seed),"auction");assert(d.cash>=0&&d.rivalCash>=0,"cash")}result.auction++;
 let h=a.wagerNew(stage);while(h.hand.length)assert(a.wagerPlay(h,h.hand[0],h.focus[0]?"boost":"plain",seed),"wager");assert(!h.enemy.length,"deck");result.wager++;
 }
-for(let stage=0;stage<3;stage++){let d=a.escapeNew(stage),m=a.escapeMap(stage),n=m.n;let path=[];for(let x=1;x<n;x++)path.push(x);for(let y=1;y<n;y++)path.push(y*n+n-1);for(let x=n-2;x>=0;x--)path.push((n-1)*n+x);for(let x=1;x<n;x++)path.push((n-1)*n+x);let v;for(let p of path){v=a.escapeStep(d,p);assert(v==="ok"||v==="win","escape")}assert(v==="win","exit");result.escape++}
+for(let stage=0;stage<3;stage++){let m=a.escapeMap(stage),q=[a.escapeNew(stage)],seen=new Set(),win=null;for(let i=0;i<q.length&&!win;i++){let d=q[i];for(let p of [d.pos,d.pos-1,d.pos+1,d.pos-m.n,d.pos+m.n])for(let jam of [false,true]){let z={...d,keys:[...d.keys],history:[...d.history]},v=a.escapeStep(z,p,jam);if(v==="win"){win=z;break}if(v!=="ok")continue;let k=[z.pos,z.turn%12,z.jam,z.keys.slice().sort().join(",")].join("|");if(!seen.has(k)){seen.add(k);q.push(z)}}}assert(win&&win.jam<2+stage,"escape surveillance");result.escape++}
 return result;
 }
 console.log(regression(fs.readFileSync(require('node:path').join(__dirname,'../www/index.html'),'utf8')));
