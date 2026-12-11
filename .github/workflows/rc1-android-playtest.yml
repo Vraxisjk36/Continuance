@@ -1,4 +1,4 @@
-name: RC1 Android playtest
+name: RC1.03 Android presentation playtest
 on:
   workflow_dispatch:
   push:
@@ -35,6 +35,6 @@ jobs:
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: continuance-rc1-playtest-apk
+          name: continuance-rc1.03-playtest-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
