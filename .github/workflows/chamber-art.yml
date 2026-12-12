@@ -1,0 +1,22 @@
+name: Generate chamber environments
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/puzzle-trial-rebuild]
+    paths: [tools/generate-chamber-art.py]
+permissions:
+  contents: write
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python tools/generate-chamber-art.py
+      - run: |
+          git config user.name "continuance-assets"
+          git config user.email "actions@users.noreply.github.com"
+          git add www/art
+          git diff --cached --quiet || git commit -m "Bundle chamber environment art"
+          git pull --rebase origin feature/puzzle-trial-rebuild
+          git push origin HEAD:feature/puzzle-trial-rebuild
