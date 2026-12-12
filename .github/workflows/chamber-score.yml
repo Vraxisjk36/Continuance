@@ -1,0 +1,21 @@
+name: Generate chamber soundtrack
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/puzzle-trial-rebuild]
+    paths: [tools/generate-chamber-score.py]
+permissions:
+  contents: write
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python3 tools/generate-chamber-score.py
+      - run: |
+          git config user.name "continuance-assets"
+          git config user.email "actions@users.noreply.github.com"
+          git add www/audio
+          git diff --cached --quiet || git commit -m "Bundle original chamber soundtracks"
+          git push origin HEAD:feature/puzzle-trial-rebuild
