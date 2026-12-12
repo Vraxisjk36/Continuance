@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 from pathlib import Path
-p=Path("android/app/src/main/java/com/continuance/janus/MainActivity.java")
+p=Path("android/app/src/main/java/com/Contiuance2/myapp/MainActivity.java")
 p.parent.mkdir(parents=True,exist_ok=True)
-p.write_text("""package com.continuance.janus;
+p.write_text("""package com.Contiuance2.myapp;
 
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
