@@ -602,6 +602,12 @@ img,svg,canvas,video{max-width:100%}
 body[data-screen^="trial"] .screen.rc-environment,body[data-screen^="between"] .screen.rc-environment{background-image:linear-gradient(180deg,rgba(3,8,13,.48),rgba(3,8,13,.88) 58%,#030609),var(--rc-chamber-art);background-size:cover;background-position:center top;background-repeat:no-repeat}
 .rc-environment .wrap{position:relative}
 @media(prefers-reduced-motion:reduce){.rc-environment{background-attachment:scroll}}
+</style><style>
+.janus-cinema,.janus-loading{isolation:isolate;position:relative}
+.rc-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-1;opacity:.48}
+.janus-cinema .cinema-content,.janus-loading .loading-frame{position:relative;z-index:2}
+.janus-cinema:has(.rc-film) .cinema-atmosphere{opacity:.35}
+@media(prefers-reduced-motion:reduce){.rc-film{display:none}}
 </style></head>
 <body><div id="app"></div><div class="noise"></div>
 <script>
@@ -924,6 +930,7 @@ function render(){
   try { rcCompactTrials(); } catch(err) { console.error('Compact trial layout',err); }
   try { cinematicPresentation(); } catch(err) { console.error('Cinematic presentation recovery',screen,err); }
   try { const n=Number(screen.match(/^(?:trial|between)(\d+)$/)?.[1]);const stage=a.querySelector('.screen');if(stage&&n>=1&&n<=12){stage.classList.add('rc-environment');stage.style.setProperty('--rc-chamber-art','url("art/chamber-'+String(n).padStart(2,'0')+'.webp")')}} catch(err){console.error('Environment art',err)}
+  try { rcAttachFilm(a); } catch(err){console.error('Film presentation',err)}
   try { bind(); } catch(err) { console.error('Continuance screen bindings',screen,err); }
   let now=document.querySelector('.screen');if(now&&keepScroll>0)requestAnimationFrame(()=>{now.scrollTop=keepScroll});
 }
@@ -939,6 +946,17 @@ function rcCompactTrials(){
  if(n===7){const loads=[...main.querySelectorAll('.rc-load-row')];if(loads.length){const details=document.createElement('details');details.className='card rc-load-panel';const summary=document.createElement('summary');summary.textContent='POWER ALLOCATION / '+loads.length+' SYSTEMS';details.append(summary);loads[0].before(details);loads.forEach(l=>details.append(l));details.open=!!window.__rcLoadsOpen;details.ontoggle=()=>{window.__rcLoadsOpen=details.open}}}
  if([6,7,8,10].includes(n))main.classList.add('rc-compact-play');
 }
+let rcFilm=null,rcFilmKey='';
+function rcAttachFilm(app){
+ const stage=app.querySelector('.janus-cinema,.janus-loading');
+ const reduced=S.settings?.reduceMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const n=Number(screen.match(/^(?:between|interlude|arrival)(\d+)$/)?.[1]||String(window.__rcLoadTarget||'').match(/(\d+)$/)?.[1]||1);
+ if(!stage||reduced||document.hidden){if(rcFilm)rcFilm.pause();return}
+ const key=String(Math.max(1,Math.min(12,n))).padStart(2,'0');
+ if(!rcFilm||rcFilmKey!==key){if(rcFilm)rcFilm.pause();rcFilm=document.createElement('video');rcFilmKey=key;rcFilm.className='rc-film';rcFilm.muted=true;rcFilm.defaultMuted=true;rcFilm.loop=true;rcFilm.playsInline=true;rcFilm.setAttribute('aria-hidden','true');rcFilm.src='film/chamber-'+key+'.mp4';rcFilm.addEventListener('error',()=>{if(rcFilmKey===key)rcFilm.remove()},{once:true})}
+ stage.prepend(rcFilm);rcFilm.play().catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rcFilm?.pause();else{const a=document.getElementById('app');if(a)rcAttachFilm(a)}});
 function cinematicPresentation(){
  const main=document.querySelector('.screen main.wrap');if(!main)return;
  const reduced=!!S.settings?.reduceMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.body.classList.toggle('cine-reduced',reduced);

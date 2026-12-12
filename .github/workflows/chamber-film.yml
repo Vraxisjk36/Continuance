@@ -1,0 +1,22 @@
+name: Generate chamber cinematics
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/puzzle-trial-rebuild]
+    paths: [tools/generate-chamber-film.py]
+permissions:
+  contents: write
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python tools/generate-chamber-film.py
+      - run: |
+          git config user.name "continuance-assets"
+          git config user.email "actions@users.noreply.github.com"
+          git add www/film
+          git diff --cached --quiet || git commit -m "Bundle chamber cinematic clips"
+          git pull --rebase origin feature/puzzle-trial-rebuild
+          git push origin HEAD:feature/puzzle-trial-rebuild
