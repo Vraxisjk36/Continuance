@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/puzzle-trial-rebuild]
-    paths: [.github/workflows/expanded-playtest.yml]
+    paths: [.github/workflows/expanded-playtest.yml, tests/continuity-smoke.cjs]
 jobs:
   build:
     runs-on: ubuntu-latest

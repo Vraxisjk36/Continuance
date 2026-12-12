@@ -10,8 +10,8 @@ const dummy={style:{},classList:{add(){},remove(){}},appendChild(){},remove(){},
 const document={body:{dataset:{},classList:{add(){},remove(){}},style:{},appendChild(){}},getElementById(id){return id==='app'?app:{...dummy,value:vals[id]||''}},querySelector(){return null},querySelectorAll(){return []},addEventListener(){},createElement(){return {...dummy}},createTextNode(){return dummy}};
 const window={addEventListener(){},location:{},matchMedia(){return {matches:false}},scrollTo(){}};
 const localStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
-const sandbox={document,window,localStorage,crypto:webcrypto,navigator:{vibrate(){}},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},console,confirm:()=>true};
-const injected=script.replace(/\brender\(\);\s*\}\)\(\);\s*$/,'window.__qa={getState:()=>S,setState:x=>{S=x},DEFAULT,Game:window.Game,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t12MemoryDoors};\n})();');
+const sandbox={Audio:class {play(){return Promise.resolve()} pause(){} addEventListener(){}},document,window,localStorage,crypto:webcrypto,navigator:{vibrate(){}},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},console,confirm:()=>true};
+const injected=script.replace(/\brender\(\);\s*\}\)\(\);(?=\s*\/\* When the software keyboard)/,'window.__qa={getState:()=>S,setState:x=>{S=x},DEFAULT,Game:window.Game,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t12MemoryDoors};\n})();');
 assert.notEqual(injected,script,'Could not install smoke test hook');
 vm.runInNewContext(injected,sandbox,{timeout:5000});
 const q=window.__qa,g=q.Game;
