@@ -1,0 +1,49 @@
+name: RC1.04 expanded Android playtest
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/puzzle-trial-rebuild]
+    paths: [.github/workflows/expanded-playtest.yml]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Ensure soundtrack assets
+        run: |
+          if [ "$(find www/audio -name '*.ogg' 2>/dev/null | wc -l)" -ne 13 ]; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+            python3 tools/generate-chamber-score.py
+          fi
+      - name: Verify assets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for folder,ext,count in [('audio','ogg',13),('art','webp',12),('film','mp4',12),('sfx','ogg',28),('voice','ogg',35)]:
+              files=list((Path('www')/folder).glob('*.'+ext))
+              assert len(files)==count,(folder,len(files))
+              print(folder,len(files),round(sum(p.stat().st_size for p in files)/1048576,2),'MiB')
+          PY
+      - run: npm install
+      - run: node tests/script-syntax.cjs && node tests/continuity-smoke.cjs
+      - run: |
+          rm -f www/store-screenshots-2026.html
+          npx cap add android
+          npx cap sync android
+          python3 scripts/install-android-screen-guard.py
+      - run: bash ./gradlew assembleDebug --no-daemon
+        working-directory: android
+      - name: Measure APK
+        run: du -h android/app/build/outputs/apk/debug/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuance-expanded-playtest-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
