@@ -1,0 +1,22 @@
+name: Generate Architect voice
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/puzzle-trial-rebuild]
+    paths: [tools/generate-architect-voice.py]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - run: python tools/generate-architect-voice.py
+      - run: |
+          git config user.name "continuance-assets"
+          git config user.email "actions@users.noreply.github.com"
+          git add www/voice
+          git diff --cached --quiet || git commit -m "Bundle Architect intercom voice"
+          git pull --rebase origin feature/puzzle-trial-rebuild
+          git push origin HEAD:feature/puzzle-trial-rebuild
