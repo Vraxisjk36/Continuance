@@ -650,7 +650,25 @@ function noiseHit(dur=.13,vol=.025){
     let s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=vol;s.connect(g);g.connect(c.destination);s.start();
   }catch(e){}
 }
+const rcFxActive=new Set();
+const rcFxCounts={tap:0,step:0,glass:0,door:0,fail:0,clear:0,speaker:0};
 function fx(k){
+ if(k==='success')k='clear';
+ if(!(k in rcFxCounts)){rcLegacyFx(k);return}
+ if(S.settings?.ambience===false||document.hidden){rcLegacyFx(k);return}
+ const variant=rcFxCounts[k]++%4;
+ if(rcFxActive.size>=6){rcLegacyFx(k);return}
+ const audio=new Audio('sfx/'+k+'-'+variant+'.ogg');audio.volume=k==='tap'?.24:.48;
+ rcFxActive.add(audio);
+ const done=()=>rcFxActive.delete(audio);
+ audio.addEventListener('ended',done,{once:true});
+ audio.play().catch(()=>{done();rcLegacyFx(k)});
+ if(k==='tap')vib(8);if(k==='step')vib(10);
+ if(k==='door'){vib([40,35,70,35,120]);document.body.classList.add('door-rumble');setTimeout(()=>document.body.classList.remove('door-rumble'),700)}
+ if(k==='fail'){document.body.classList.add('shock');setTimeout(()=>document.body.classList.remove('shock'),450)}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const a of rcFxActive)a.pause();rcFxActive.clear()}});
+function rcLegacyFx(k){
   if(k==='tap'){tone(540,.035,.025,'square');vib(8)}
   if(k==='step'){tone(82,.09,.035);vib(10)}
   if(k==='glass'){noiseHit(.18,.045);tone(920,.12,.025,'triangle')}
