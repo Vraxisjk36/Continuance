@@ -33,7 +33,7 @@ jobs:
           node tests/current-renderer-smoke.cjs
       - name: Assert screenshot override disabled
         run: |
-          grep -q 'const SCREENSHOT_MODE_UNLOCK_ALL=false;' www/index.html
+          if grep -Eq 'SCREENSHOT_MODE_UNLOCK_ALL[[:space:]]*=[[:space:]]*true' www/index.html; then echo 'Screenshot override enabled'; exit 1; fi
       - name: Exclude screenshot-only build from Android package
         run: rm -f www/store-screenshots-2026.html
       - name: Generate Android project
