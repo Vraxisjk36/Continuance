@@ -1,0 +1,25 @@
+name: Verify production assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/puzzle-trial-rebuild]
+    paths: [.github/workflows/asset-audit.yml]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          expected={'audio':13,'art':12,'film':12,'sfx':28,'voice':35}
+          missing=[]
+          for folder,count in expected.items():
+              files=list(p for p in (Path('www')/folder).glob('*') if p.is_file())
+              size=sum(p.stat().st_size for p in files)
+              print(f'{folder}: {len(files)}/{count}, {size/1048576:.2f} MiB')
+              if len(files)!=count: missing.append(folder)
+          print('Total web payload MiB:',sum(p.stat().st_size for p in Path('www').rglob('*') if p.is_file())/1048576)
+          if missing: raise SystemExit('Missing assets: '+', '.join(missing))
+          PY
