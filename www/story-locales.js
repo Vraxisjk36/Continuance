@@ -6,6 +6,19 @@
  'use strict';
  const DATA={
   fr:{
+   trial2phase:{
+    title:"EAU PROFONDE",heading:"TROIS VERROUS. UNE SORTIE.",
+    intro:"L’eau s’accumule sous la porte scellée. L’Architecte observe le terminal d’accès. « Trois verrous. Dix minutes chacun. Un échec te coûte une vie. Une réinitialisation change le code. »",
+    descriptions:["","Compare les tentatives d’accès précédentes. Chaque relevé indique combien de chiffres occupent la position EXACTE. Chaque code utilise une seule fois les chiffres de 1 à 7.","Trouve la règle d’une suite de sept nombres. Les valeurs reviennent à zéro après 9. Reconstruis la séquence complète.","Élimine les codes candidats à l’aide des affirmations. Chaque affirmation est vérifiée par rapport au bon code."],
+    phases:["","DÉDUCTION","SÉQUENCE","ÉLIMINATION"],
+    machine:"CYCLE DE LA MACHINE RÉCUPÉRÉ",sequence:"Chaque chiffre suivant ajoute la MÊME quantité, en revenant à zéro après 9. Détermine l’incrément et complète les sept positions. Les deux premiers chiffres sont confirmés.",
+    rules:"RÈGLES DE VALIDATION",enter:"SAISIS LE CODE À SEPT CHIFFRES",placeholder:"7 CHIFFRES",unlock:"DÉVERROUILLER L’ÉTAPE",begin:"COMMENCER L’ÉTAPE",wrong:"Une mauvaise réponse ne coûte pas de vie. C’est le délai de dix minutes qui compte. Les étapes résolues restent sauvegardées.",
+    waiting:"Le compte à rebours ne commence que lorsque tu choisis COMMENCER.",
+    exact:"bien placés",false:" — FAUX",true:" — VRAI",position:"POSITION",greater:"EST SUPÉRIEURE À LA POSITION",
+    allDigits:"SAISIS LES SEPT CHIFFRES",rejected:"CODE REFUSÉ — CONSULTE LES INDICES",
+    evidenceTitle:"ÉPREUVE II // EAU PROFONDE",evidenceText:"Trois verrous numériques indépendants ont été ouverts sous pression.",
+    complete:"Trois verrous. Trois preuves. Tu n’as pas deviné pour sortir.",released:"Verrou libéré. Le prochain sas attend."
+   },
    trial2:{
     title:"EAU PROFONDE",heading:"LE SYSTÈME OBÉIT.",
     intro:"La porte se verrouille derrière toi. L’eau froide monte autour de tes chevilles. Sept commandes se trouvent derrière une grille de protection. Un clavier clignote au-dessus. Une marque de niveau et une date sont gravées dans la vitre. À côté, une inscription plus petite : JE PENSAIS QU’IL L’OUVRIRAIT POUR ELLE.",
@@ -81,6 +94,19 @@
    }
   },
   es:{
+   trial2phase:{
+    title:"AGUA ALTA",heading:"TRES CERRADURAS. UNA SALIDA.",
+    intro:"El agua se acumula bajo la puerta sellada. El Arquitecto observa el terminal de acceso. «Tres cerraduras. Diez minutos cada una. Fallar te cuesta una vida. Un reinicio cambia el código».",
+    descriptions:["","Compara los intentos de acceso anteriores. Cada registro indica cuántos dígitos están en la posición EXACTA. Cada código utiliza los dígitos del 1 al 7 una sola vez.","Encuentra la regla de una progresión de siete números. Los valores vuelven a cero después del 9. Reconstruye la secuencia completa.","Descarta los códigos candidatos usando las afirmaciones. Cada afirmación se verifica con el código correcto."],
+    phases:["","DEDUCCIÓN","SECUENCIA","ELIMINACIÓN"],
+    machine:"CICLO DE MÁQUINA RECUPERADO",sequence:"Cada dígito siguiente suma la MISMA cantidad, volviendo a cero después del 9. Determina el incremento y completa las siete posiciones. Los dos primeros dígitos están confirmados.",
+    rules:"REGLAS DE VALIDACIÓN",enter:"INTRODUCE EL CÓDIGO DE SIETE DÍGITOS",placeholder:"7 DÍGITOS",unlock:"DESBLOQUEAR FASE",begin:"INICIAR FASE",wrong:"Los intentos incorrectos no cuestan una vida. El límite de diez minutos sí. Las fases resueltas se guardan.",
+    waiting:"La cuenta atrás solo comienza cuando eliges INICIAR FASE.",
+    exact:"en la posición correcta",false:" — FALSO",true:" — VERDADERO",position:"POSICIÓN",greater:"ES MAYOR QUE LA POSICIÓN",
+    allDigits:"INTRODUCE LOS SIETE DÍGITOS",rejected:"CÓDIGO RECHAZADO — REVISA LAS PISTAS",
+    evidenceTitle:"PRUEBA II // AGUA ALTA",evidenceText:"Se abrieron tres cerraduras numéricas independientes bajo presión.",
+    complete:"Tres cerraduras. Tres pruebas. No adivinaste para salir.",released:"Cerradura liberada. La siguiente cámara espera."
+   },
    trial2:{
     title:"AGUA ALTA",heading:"EL SISTEMA OBEDECE.",
     intro:"La puerta se cierra tras de ti. El agua fría te cubre los tobillos. Siete controles están detrás de una rejilla protectora. Sobre ellos parpadea un teclado. En el cristal hay una marca de altura y una fecha grabadas. A su lado, con letra más pequeña: PENSÉ QUE ÉL LA ABRIRÍA POR ELLA.",
@@ -182,6 +208,7 @@
   getInterlude,
   getTrial:(n,fallback)=>get('trial'+n,fallback),
   getTrialValue:(n,key,fallback)=>get('trial'+n,{})?.[key]??fallback,
+  getTrialPhase:(n,fallback)=>get('trial'+n+'phase',fallback),
   coverage:()=>Object.fromEntries(Object.entries(DATA).map(([locale,tables])=>[locale,{
    betweenTrials:Object.keys(tables.betweenTrials).length,
    betweenChapters:Object.keys(tables.betweenChapters).length
