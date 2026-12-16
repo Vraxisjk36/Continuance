@@ -30,6 +30,7 @@ The first localization foundation is now in place on the working branch:
 - The inventory is intentionally a candidate list, not proof of complete coverage: dynamic templates, DOM-generated copy, puzzle datasets and narrative variants still require manual classification and QA.
 - Added focused scanner tests for comment exclusion, URL/asset filtering, template classification, source ownership, line offsets and duplicate aggregation.
 - Combined the runtime, inventory and narrative-resource smoke tests under `npm run test:localization`.
+- Added a distribution guard to `npm run test:localization`: it verifies that root and Capacitor locale resources stay byte-identical, compiles every inline game script in both HTML distributions, and asserts French and Spanish remain disabled until their release gates pass.
 - Extracted the all twelve between-trial interval scenes and their five-page chapter sequences into `story-locales.js`, mirrored to `www/story-locales.js`.
 - Added French and Spanish translations for all twelve narrative intervals, including scene titles, Architect/Self labels, dialogue choices, responses and chapter pages.
 - Wired the interval renderer to request locale-specific content with canonical English fallback. Existing progression flags, choice IDs, scene order and puzzle logic remain unchanged.
