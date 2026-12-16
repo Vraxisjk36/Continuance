@@ -26,6 +26,13 @@ function inlineScript(source) {
   return end < 0 ? '' : source.slice(body, end);
 }
 
+function scriptLineOffset(source) {
+  const start = source.indexOf('<script>');
+  if (start < 0) return 0;
+  const body = start + '<script>'.length;
+  return lineAt(source, body) - 1;
+}
+
 function ownerAt(js, offset) {
   const prefix = js.slice(0, offset);
   const re = /function\s+([A-Za-z_$][\w$]*)\s*\(|(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\(/g;
@@ -76,9 +83,8 @@ function inventory(file) {
   const full = path.join(ROOT, file);
   if (!fs.existsSync(full)) return { file, missing: true, strings: [] };
   const source = fs.readFileSync(full, 'utf8');
-  const scriptTag = source.indexOf('<script>');
   const js = inlineScript(source);
-  const lineOffset = scriptTag < 0 ? 0 : lineAt(source, scriptTag);
+  const lineOffset = scriptLineOffset(source);
   return { file, bytes: Buffer.byteLength(source), strings: scanStrings(js, file, lineOffset) };
 }
 
@@ -115,5 +121,5 @@ function main(args) {
   }
 }
 
-module.exports = { lineAt, inlineScript, ownerAt, scanStrings, buildReport };
+module.exports = { lineAt, inlineScript, scriptLineOffset, ownerAt, scanStrings, buildReport };
 if (require.main === module) main(process.argv.slice(2));
