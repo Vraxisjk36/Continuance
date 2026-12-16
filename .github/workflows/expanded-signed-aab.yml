@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/puzzle-trial-rebuild, feature/multilingual-closed-test]
-    paths: [.github/workflows/expanded-signed-aab.yml]
+    paths: [.github/workflows/expanded-signed-aab.yml, www/index.html]
 jobs:
   release:
     runs-on: ubuntu-latest
