@@ -3,7 +3,8 @@
   "version": "3.0.0",
   "private": true,
   "scripts": {
-    "sync:android": "cap sync android"
+    "sync:android": "cap sync android",
+    "test:localization": "node tests/localization.test.cjs"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0",
