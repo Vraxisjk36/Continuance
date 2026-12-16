@@ -750,7 +750,7 @@ function addCrackOverlay(){
 function startHighWater(){
  clearInterval(window.__waterTimer);
  if(!S.flags.t2started||S.completed.includes(2))return;
- const tick=()=>{if(screen!=='trial2'||S.completed.includes(2))return;const remain=Math.max(0,600-Math.floor((Date.now()-S.flags.t2started)/1000));const el=document.getElementById('t2clock');if(el)el.textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');const fill=document.getElementById('waterFill');if(fill)fill.style.height=((600-remain)/6)+'%';if(remain===0)Game.drown2()};
+ const tick=()=>{if(screen!=='trial2'||S.completed.includes(2)){clearInterval(window.__waterTimer);window.__waterTimer=null;return}const remain=Math.max(0,600-Math.floor((Date.now()-S.flags.t2started)/1000));const el=document.getElementById('t2clock');if(el)el.textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');const fill=document.getElementById('waterFill');if(fill)fill.style.height=((600-remain)/6)+'%';if(remain===0)Game.drown2()};
  tick();window.__waterTimer=setInterval(tick,500);
 }
 function runCCTVSequence(){
