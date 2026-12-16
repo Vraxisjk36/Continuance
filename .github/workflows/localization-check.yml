@@ -1,0 +1,25 @@
+name: Localization validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/multilingual-closed-test]
+    paths:
+      - 'localization.js'
+      - 'story-locales.js'
+      - 'www/story-locales.js'
+      - 'tests/**'
+      - 'scripts/localization-inventory*'
+      - 'package.json'
+      - '.github/workflows/localization-check.yml'
+jobs:
+  localization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run localization tests
+        run: npm run test:localization
+      - name: Verify root and Capacitor narrative resources match
+        run: cmp story-locales.js www/story-locales.js
