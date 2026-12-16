@@ -20,9 +20,11 @@ assert.deepEqual(englishTrial,['THE FIRST VOICE','ARCHITECT','English source','O
 locale='es';
 assert.equal(api.getBetweenTrial(2,englishTrial)[0],'EL AGUA EN LAS PAREDES');
 assert.equal(api.getBetweenChapter(3,englishChapter)[0].startsWith('Las luces'),true);
-assert.deepEqual(api.getBetweenTrial(4,englishTrial),englishTrial);
-assert.deepEqual(api.getBetweenChapter(4,englishChapter),englishChapter);
+assert.equal(api.getBetweenTrial(12,englishTrial)[0],'EL ÚLTIMO PASILLO');
+assert.equal(api.getBetweenChapter(12,englishChapter)[0].startsWith('El último pasillo'),true);
+assert.deepEqual(api.getBetweenTrial(13,englishTrial),englishTrial);
+assert.deepEqual(api.getBetweenChapter(13,englishChapter),englishChapter);
 const coverage=api.coverage();
-assert.equal(coverage.fr.betweenTrials,9);
-assert.equal(coverage.es.betweenChapters,9);
+assert.equal(coverage.fr.betweenTrials,12);
+assert.equal(coverage.es.betweenChapters,12);
 process.stdout.write('Narrative localization tests passed.\\n');
