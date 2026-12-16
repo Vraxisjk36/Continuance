@@ -6,7 +6,8 @@
     "sync:android": "cap sync android",
     "test:localization": "node tests/localization.test.cjs",
     "localization:inventory": "node scripts/localization-inventory.cjs",
-    "localization:inventory:write": "node scripts/localization-inventory.cjs --write"
+    "localization:inventory:write": "node scripts/localization-inventory.cjs --write",
+    "test:localization-inventory": "node scripts/localization-inventory.test.cjs"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0",
