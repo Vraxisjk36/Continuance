@@ -216,7 +216,10 @@
   getTrialPhaseValue:(n,key,fallback)=>DATA[root.ContinuanceI18n?.getLocale?.()||'en']?.['trial'+n+'phase']?.[key]??fallback,
   coverage:()=>Object.fromEntries(Object.entries(DATA).map(([locale,tables])=>[locale,{
    betweenTrials:Object.keys(tables.betweenTrials).length,
-   betweenChapters:Object.keys(tables.betweenChapters).length
+   betweenChapters:Object.keys(tables.betweenChapters).length,
+   interludes:Object.keys(tables.interludes||{}).length,
+   trial2:Object.prototype.hasOwnProperty.call(tables,'trial2')?1:0,
+   trial2phase:Object.prototype.hasOwnProperty.call(tables,'trial2phase')?1:0
   }]))
  });
 })(window);
