@@ -32,4 +32,6 @@ assert.equal(report.generatedAt, 'fixed-date');
 
 assert.equal(inlineScript('<script>ignored</script><script>const a=1</script>'), 'ignored');
 assert.equal(lineAt('a\nb\nc', 2), 2);
+assert.equal(scriptLineOffset('<script>const title = "SAME LINE";</script>'), 0);
+assert.equal(scriptLineOffset('first line\n<script>\nconst title = "NEXT LINE";\n</script>'), 1);
 process.stdout.write('Localization inventory tests passed.\n');
