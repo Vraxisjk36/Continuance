@@ -10,8 +10,8 @@ Base: `feature/puzzle-trial-rebuild`
 ## Languages in this release
 
 - English (`en`) — canonical source language and fallback.
-- French (`fr`) — full release localization.
-- Spanish (`es`) — full release localization.
+- French (`fr`) — target language; currently incomplete and disabled.
+- Spanish (`es`) — target language; currently incomplete and disabled.
 
 Do not expose a language as selectable until its complete in-scope content has been translated and QA-approved. A partially translated language must not be presented as complete.
 
@@ -35,7 +35,7 @@ The first localization foundation is now in place on the working branch:
 - Wired the interval renderer to request locale-specific content with canonical English fallback. Existing progression flags, choice IDs, scene order and puzzle logic remain unchanged.
 - Added automated tests for French/Spanish lookup, English fallback, expected content lengths, and ensuring returned data does not mutate the English source arrays.
 
-**Current release reality:** English remains the only selectable game language. French and Spanish translation outside the interval scenes, remaining narrative extraction, locale-specific puzzle content and full trial QA are still outstanding. This is infrastructure work, not a completed multilingual release.
+**Current release reality:** English remains the only selectable game language. All twelve JANUS between-trial intervals and their five-page transitions now have French and Spanish translations, but this is only one narrative layer; the language release gates remain closed. French and Spanish translation outside the interval scenes, remaining narrative extraction, locale-specific puzzle content and full trial QA are still outstanding. This is infrastructure work, not a completed multilingual release.
 
 ## Localization scope
 
