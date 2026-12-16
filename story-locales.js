@@ -7,6 +7,7 @@
  const DATA={
   fr:{
    trial2phase:{
+    chamber:"CHAMBRE",lock:"VERROU",ready:"PRÊT",continue:"CONTINUER",
     title:"EAU PROFONDE",heading:"TROIS VERROUS. UNE SORTIE.",
     intro:"L’eau s’accumule sous la porte scellée. L’Architecte observe le terminal d’accès. « Trois verrous. Dix minutes chacun. Un échec te coûte une vie. Une réinitialisation change le code. »",
     descriptions:["","Compare les tentatives d’accès précédentes. Chaque relevé indique combien de chiffres occupent la position EXACTE. Chaque code utilise une seule fois les chiffres de 1 à 7.","Trouve la règle d’une suite de sept nombres. Les valeurs reviennent à zéro après 9. Reconstruis la séquence complète.","Élimine les codes candidats à l’aide des affirmations. Chaque affirmation est vérifiée par rapport au bon code."],
@@ -96,6 +97,7 @@
   },
   es:{
    trial2phase:{
+    chamber:"CÁMARA",lock:"CERRADURA",ready:"LISTO",continue:"CONTINUAR",
     title:"AGUA ALTA",heading:"TRES CERRADURAS. UNA SALIDA.",
     intro:"El agua se acumula bajo la puerta sellada. El Arquitecto observa el terminal de acceso. «Tres cerraduras. Diez minutos cada una. Fallar te cuesta una vida. Un reinicio cambia el código».",
     descriptions:["","Compara los intentos de acceso anteriores. Cada registro indica cuántos dígitos están en la posición EXACTA. Cada código utiliza los dígitos del 1 al 7 una sola vez.","Encuentra la regla de una progresión de siete números. Los valores vuelven a cero después del 9. Reconstruye la secuencia completa.","Descarta los códigos candidatos usando las afirmaciones. Cada afirmación se verifica con el código correcto."],
