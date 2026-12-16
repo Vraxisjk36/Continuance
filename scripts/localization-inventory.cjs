@@ -82,33 +82,38 @@ function inventory(file) {
   return { file, bytes: Buffer.byteLength(source), strings: scanStrings(js, file, lineOffset) };
 }
 
-const results = INPUTS.map(inventory);
-const entries = results.flatMap(result => result.strings);
-const unique = new Map();
-for (const entry of entries) {
-  const key = entry.text;
-  if (!unique.has(key)) unique.set(key, { text: key, occurrences: [] });
-  unique.get(key).occurrences.push({ file: entry.file, line: entry.line, owner: entry.owner, kind: entry.kind });
+function buildReport(results, generatedAt) {
+  const entries = results.flatMap(result => result.strings);
+  const unique = new Map();
+  for (const entry of entries) {
+    const key = entry.text;
+    if (!unique.has(key)) unique.set(key, { text: key, occurrences: [] });
+    unique.get(key).occurrences.push({ file: entry.file, line: entry.line, owner: entry.owner, kind: entry.kind });
+  }
+  return {
+    generatedAt: generatedAt || new Date().toISOString(),
+    note: 'Candidate inventory only. Review and classify every entry; do not treat this as complete localization coverage.',
+    files: results.map(({ file, bytes, missing, strings }) => ({ file, bytes, missing: !!missing, candidateCount: strings.length })),
+    uniqueCandidateCount: unique.size,
+    candidates: [...unique.values()].sort((a, b) => a.text.localeCompare(b.text))
+  };
 }
-const report = {
-  generatedAt: new Date().toISOString(),
-  note: 'Candidate inventory only. Review and classify every entry; do not treat this as complete localization coverage.',
-  files: results.map(({ file, bytes, missing, strings }) => ({ file, bytes, missing: !!missing, candidateCount: strings.length })),
-  uniqueCandidateCount: unique.size,
-  candidates: [...unique.values()].sort((a, b) => a.text.localeCompare(b.text))
-};
 
-const output = process.argv.includes('--write')
-  ? path.join(ROOT, 'locales', 'inventory.candidates.json')
-  : null;
-if (output) {
-  fs.mkdirSync(path.dirname(output), { recursive: true });
-  fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
-  process.stdout.write('Wrote ' + path.relative(ROOT, output) + '\n');
-} else {
-  process.stdout.write(JSON.stringify({
-    files: report.files,
-    uniqueCandidateCount: report.uniqueCandidateCount,
-    sample: report.candidates.slice(0, 25)
-  }, null, 2) + '\n');
+function main(args) {
+  const report = buildReport(INPUTS.map(inventory));
+  if (args.includes('--write')) {
+    const output = path.join(ROOT, 'locales', 'inventory.candidates.json');
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\\n');
+    process.stdout.write('Wrote ' + path.relative(ROOT, output) + '\\n');
+  } else {
+    process.stdout.write(JSON.stringify({
+      files: report.files,
+      uniqueCandidateCount: report.uniqueCandidateCount,
+      sample: report.candidates.slice(0, 25)
+    }, null, 2) + '\\n');
+  }
 }
+
+module.exports = { lineAt, inlineScript, ownerAt, scanStrings, buildReport };
+if (require.main === module) main(process.argv.slice(2));
