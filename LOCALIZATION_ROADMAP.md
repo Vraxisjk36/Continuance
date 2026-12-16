@@ -28,6 +28,8 @@ The first localization foundation is now in place on the working branch:
 - Added `npm run localization:inventory` to scan the root and Capacitor `www` HTML sources for candidate JavaScript strings, recording source file, line and nearest detected function.
 - Added `npm run localization:inventory:write` to write a reviewable candidate report to `locales/inventory.candidates.json`.
 - The inventory is intentionally a candidate list, not proof of complete coverage: dynamic templates, DOM-generated copy, puzzle datasets and narrative variants still require manual classification and QA.
+- Added focused scanner tests for comment exclusion, URL/asset filtering, template classification, source ownership, line offsets and duplicate aggregation.
+- Combined the runtime and inventory smoke tests under `npm run test:localization`.
 
 **Current release reality:** English remains the only selectable game language. French and Spanish translation, narrative extraction, locale-specific puzzle content and full trial QA are still outstanding. This is infrastructure work, not a completed multilingual release.
 
