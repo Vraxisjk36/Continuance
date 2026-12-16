@@ -835,6 +835,7 @@ precise?"You noticed the missing name in the witness register. A page slides out
 hidden&&record&&precise?"Three knocks sound beneath the desk. You answer before you can stop yourself. A woman whispers, ‘Voss left you a choice. Don't let him choose it for you.’ The connection dies.":"The hospital corridor is empty now. The trolley is gone. You cannot find the door you came through.",
 "The next chamber contains a chair and three switches. Beside the chair is a clipboard with your subject number. The first question has already been answered in handwriting that looks like yours."
 ];
+pages=window.ContinuanceStoryI18n?.getInterlude?.(n,{warning,hidden,record,precise},pages)||pages;
 return cinematicScene({eyebrow:'JANUS / TRANSFER '+String(n).padStart(2,'0')+'—'+String(n+1).padStart(2,'0'),body:pages[Math.min(step,pages.length-1)],next:'Game.advanceNarrative('+n+')',action:step===pages.length-1?'OPEN THE NEXT DOOR':'CONTINUE',index:step,total:pages.length})}
 
 function trialOneToTwo(){return narrativeInterlude(1)}
