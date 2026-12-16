@@ -34,7 +34,7 @@ function ownerAt(js, offset) {
   return owner;
 }
 
-function scanStrings(js, file) {
+function scanStrings(js, file, lineOffset) {
   const found = [];
   let i = 0;
   while (i < js.length) {
@@ -61,7 +61,7 @@ function scanStrings(js, file) {
     if (normalized.length >= 2 && !/^(https?:|data:|#)/i.test(normalized) && !normalized.startsWith('./') && !normalized.startsWith('../')) {
       found.push({
         file,
-        line: lineAt(js, start),
+        line: lineAt(js, start) + lineOffset,
         owner: ownerAt(js, start),
         kind: quote === '\x60' ? (interpolated ? 'template-dynamic' : 'template-static') : 'string',
         text: normalized.slice(0, 500),
@@ -76,8 +76,10 @@ function inventory(file) {
   const full = path.join(ROOT, file);
   if (!fs.existsSync(full)) return { file, missing: true, strings: [] };
   const source = fs.readFileSync(full, 'utf8');
+  const scriptTag = source.indexOf('<script>');
   const js = inlineScript(source);
-  return { file, bytes: Buffer.byteLength(source), strings: scanStrings(js, file) };
+  const lineOffset = scriptTag < 0 ? 0 : lineAt(source, scriptTag);
+  return { file, bytes: Buffer.byteLength(source), strings: scanStrings(js, file, lineOffset) };
 }
 
 const results = INPUTS.map(inventory);
