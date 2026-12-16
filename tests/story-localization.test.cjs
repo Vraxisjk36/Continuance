@@ -35,6 +35,7 @@ assert.ok(frInterlude[3].includes('CHAMBRE 02'));
 const frHidden=Array.from(api.getInterlude(1,{warning:false,hidden:true},englishInterlude));
 assert.ok(frHidden[2].startsWith('Trois coups'));
 const frRecord=Array.from(api.getInterlude(2,{record:true,hidden:true},englishInterlude));
+assert.equal(frRecord.length,5);
 assert.ok(frRecord[1].startsWith('Tu as gardé'));
 assert.ok(frRecord[3].startsWith('Trois coups'));
 const frPrecise=Array.from(api.getInterlude(3,{precise:true,hidden:true,record:true},englishInterlude));
