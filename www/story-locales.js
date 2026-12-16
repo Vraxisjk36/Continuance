@@ -186,6 +186,9 @@
    }
   }
 
+
+
+ };
  const TRIAL3={
   fr:{rooms:[
    {title:"L’INFIRMERIE",lead:"Le couloir de l’hôpital s’achève devant un lit sous une lampe fluorescente. Une femme repose sous un drap. Son bracelet indique DR MARA VOSS. L’Architecte ne dit pas pourquoi tu as été amené ici.",tasks:[["EXAMINER LE CORPS","Une profonde blessure marque l’arrière du crâne de Voss. Le drap est propre près de ses épaules, malgré le sang séché dans ses cheveux. Le corps a été découvert ici ; la blessure a pu être infligée ailleurs."],["EXAMINER LES VÊTEMENTS","Du liquide de refroidissement a imprégné les semelles de ses chaussures. Une marque rectangulaire plus claire entoure son poignet, là où se trouvait une montre."],["LIRE LE REGISTRE DE DÉCOUVERTE","Un membre du personnel a signalé le corps à 22 h 46. C’est l’heure de la découverte, pas nécessairement celle du décès."]]},
@@ -205,7 +208,6 @@
   ]}
  };
 
- };
  function getInterlude(n, flags, fallback){
   const locale=root.ContinuanceI18n?.getLocale?.()||'en';
   const pages=DATA[locale]?.interludes?.[n];
