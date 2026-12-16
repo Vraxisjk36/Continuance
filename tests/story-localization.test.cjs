@@ -46,6 +46,17 @@ const esInterlude=Array.from(api.getInterlude(1,{warning:true,hidden:true},engli
 assert.ok(esInterlude[0].startsWith('La puerta'));
 assert.ok(esInterlude[1].startsWith('Vuelves'));
 assert.ok(esInterlude[2].startsWith('Tres golpes'));
+const esRecord=Array.from(api.getInterlude(2,{record:true,hidden:true},englishInterlude));
+assert.equal(esRecord.length,5);
+assert.ok(esRecord[1].startsWith('Conservaste'));
+assert.ok(esRecord[3].startsWith('Tres golpes'));
+const esPrecise=Array.from(api.getInterlude(3,{precise:true,hidden:true,record:true},englishInterlude));
+assert.equal(esPrecise.length,5);
+assert.ok(esPrecise[1].startsWith('Notaste'));
+assert.ok(esPrecise[2].startsWith('Tres golpes'));
+const esDefault=Array.from(api.getInterlude(3,{precise:false,hidden:false,record:false},englishInterlude));
+assert.ok(esDefault[1].startsWith('Una fina'));
+assert.ok(esDefault[2].startsWith('El pasillo'));
 assert.equal(api.getInterlude(4,{},englishInterlude),englishInterlude);
 locale='fr';
 const frTrial2=api.getTrial(2,{});
