@@ -6,6 +6,27 @@
  'use strict';
  const DATA={
   fr:{
+   interludes:{
+    1:[
+     "La porte s’ouvre lorsque tu appuies sur la plaque sous la poignée. Tu tirais dessus. Le haut-parleur dit : « Tu as fait la même chose la dernière fois. » Tu demandes ce qu’il veut dire. Il ne répond pas.",
+     {warning:"Tu regardes de nouveau l’avertissement. Le haut-parleur s’active. « Tu regardais le mur. » Tu fixes la porte. « Il y a beaucoup d’inscriptions », dis-tu. « Oui », répond-il. « Beaucoup. »",default:"Une bande de papier est coincée dans le cadre. On peut y lire : IL TE DIT TOUJOURS DE TIRER. Tu la replies dans ta paume avant que la caméra ne pivote."},
+     {hidden:"Trois coups légers viennent du tuyau à côté de toi. Tu les as entendus dans la première pièce. Tu réponds en frappant à ton tour. Derrière le mur, une femme inspire brusquement. Puis le silence.",default:"Le passage sent l’isolant humide. Une étroite fenêtre d’inspection a été peinte de l’autre côté."},
+     "De l’eau coule sous la porte suivante. Une étiquette de maintenance a été arrachée, laissant un rectangle propre sur le métal. Au-dessus : CHAMBRE 02. La serrure se referme derrière toi."
+    ],
+    2:[
+     "L’eau s’évacue si vite que tes chaussures collent au sol. Tu entends quelqu’un essayer une poignée de l’autre côté de la porte. Quand tu appelles, le bruit cesse.",
+     {record:"Tu as gardé le registre de service. Il porte le même numéro de sujet que la porte derrière toi : 13. La date est antérieure à ton dernier souvenir précis. Tu caches le papier dans ta manche.",default:"Une trappe de service est restée ouverte. À l’intérieur, un dossier occupe l’espace laissé vide par un document retiré."},
+     "Derrière la porte s’étend un couloir bordé de carreaux vert hôpital. Un chariot est appuyé contre le mur. Une de ses roues est mouillée. L’odeur du désinfectant te rappelle la douleur derrière ton oreille.",
+     {hidden:"Trois coups résonnent dans le cadre du chariot. Tu t’accroupis. Une femme murmure : « Ne parle pas du registre devant les caméras. » Des pas approchent et elle se tait.",default:"Une femme pleure quelque part au-delà des lumières. Tu suis le son jusqu’à une porte marquée INFIRMERIE."},
+     "Sur un bracelet accroché à la porte : DR MARA VOSS. Une heure manuscrite indique 22 h 46. Le haut-parleur dit : « Dis-moi ce qui lui est arrivé. »"
+    ],
+    3:[
+     "Le rapport de cas disparaît dans une fente du bureau. Une imprimante se met en marche derrière le mur. Elle s’arrête après une seule ligne : EXAMEN ACCEPTÉ.",
+     {precise:"Tu as remarqué le nom manquant dans le registre des témoins. Une page glisse sous le rapport : TÉMOIN QUATRE — DOSSIER RETENU. La signature est barrée, mais pas la date.",default:"Une fine bande de papier accompagne le rapport : RÉPONSE DU SUJET ENREGISTRÉE. Aucune explication n’est fournie."},
+     {hidden:"Trois coups retentissent sous le bureau. Tu réponds avant de pouvoir te retenir. Une femme murmure : « Voss t’a laissé le choix. Ne le laisse pas choisir à ta place. » La connexion se coupe.",default:"Le couloir de l’hôpital est maintenant désert. Le chariot a disparu. Tu ne retrouves plus la porte par laquelle tu es entré."},
+     "La chambre suivante contient une chaise et trois interrupteurs. À côté se trouve un porte-bloc portant ton numéro de sujet. La première question a déjà reçu une réponse, écrite d’une main qui ressemble à la tienne."
+    ]
+   },
    betweenTrials:{
     1:['LA PREMIÈRE VOIX','ARCHITECTE','Tu es réveillé plus tôt que prévu, Sujet 13. Te souviens-tu du bruit de la porte qui se ferme ?','Je ne me souviens de rien.','Je me souviens de toi.','Pour le moment, « rien » est une réponse acceptable.','Alors tu sais que je t’ai déjà parlé.'],
     2:['L’EAU DANS LES MURS','SOI','Le couloir sent la pluie. Tu entends de l’eau circuler derrière un mur qui était sec il y a un instant.','Suis le bruit.','Continue d’avancer.','Le bruit te suit à son tour.','Tu comptes tes pas pour couvrir le bruit. Il se met à compter aussi.'],
@@ -36,6 +57,27 @@
    }
   },
   es:{
+   interludes:{
+    1:[
+     "La puerta se abre cuando pulsas la placa bajo el tirador. Tú estabas tirando de ella. El altavoz dice: «Hiciste lo mismo la última vez». Preguntas qué quiere decir. No responde.",
+     {warning:"Vuelves a mirar la advertencia. El altavoz se activa. «Estabas mirando la pared». Mantienes la vista en la puerta. «Hay muchas palabras escritas», dices. «Sí», responde. «Las hay».",default:"Hay una tira de papel encajada en el marco. Dice: SIEMPRE TE DICE QUE TIRES. La doblas y la escondes en la palma antes de que gire la cámara."},
+     {hidden:"Tres golpes suaves llegan desde la tubería junto a ti. Los oíste en la primera habitación. Respondes con otros golpes. Tras la pared, una mujer toma aire bruscamente. Después, silencio.",default:"El pasillo huele a aislante húmedo. Hay una estrecha ventana de inspección pintada por el otro lado."},
+     "El agua corre bajo la siguiente puerta. Han arrancado una etiqueta de mantenimiento y queda un rectángulo limpio en el metal. Encima pone: CÁMARA 02. La cerradura se cierra a tu espalda."
+    ],
+    2:[
+     "El agua se drena tan rápido que tus zapatos se pegan al suelo. Oyes a alguien al otro lado de la puerta probando el picaporte. Cuando llamas, el ruido se detiene.",
+     {record:"Conservaste el registro de servicio. Lleva el mismo número de sujeto que la puerta a tu espalda: 13. La fecha es anterior a tu último recuerdo nítido. Escondes el papel en la manga.",default:"Una trampilla de servicio está abierta. Dentro hay una carpeta y un espacio limpio donde antes había un documento."},
+     "Al otro lado de la puerta hay un pasillo revestido de azulejos verde hospital. Un carrito está junto a la pared. Una de sus ruedas está mojada. El olor a desinfectante te recuerda el dolor detrás de la oreja.",
+     {hidden:"Tres golpes resuenan en la estructura del carrito. Te agachas. Una mujer susurra: «No menciones el registro delante de las cámaras». Se acercan unos pasos y guarda silencio.",default:"Una mujer llora en algún lugar más allá de las luces. Sigues el sonido hacia una puerta marcada como ENFERMERÍA."},
+     "En una pulsera colgada de la puerta pone: DRA. MARA VOSS. Una hora escrita a mano indica 22:46. El altavoz dice: «Dime qué le pasó»."
+    ],
+    3:[
+     "El informe del caso desaparece por una ranura del escritorio. Una impresora se activa detrás de la pared. Se detiene tras una sola línea: REVISIÓN ACEPTADA.",
+     {precise:"Notaste el nombre que faltaba en el registro de testigos. Una página se desliza bajo el informe: TESTIGO CUATRO — REGISTRO RETENIDO. La firma está tachada, pero no la fecha.",default:"Una tira de papel acompaña al informe: RESPUESTA DEL SUJETO REGISTRADA. No hay ninguna explicación."},
+     {hidden:"Tres golpes suenan bajo el escritorio. Respondes antes de poder contenerte. Una mujer susurra: «Voss te dejó elegir. No dejes que él elija por ti». La conexión se corta.",default:"El pasillo del hospital está vacío. El carrito ha desaparecido. No encuentras la puerta por la que entraste."},
+     "La siguiente cámara contiene una silla y tres interruptores. Junto a ella hay una tablilla con tu número de sujeto. La primera pregunta ya está respondida con una letra que se parece a la tuya."
+    ]
+   },
    betweenTrials:{
     1:['LA PRIMERA VOZ','ARQUITECTO','Estás despierto antes de lo previsto, Sujeto 13. ¿Recuerdas el sonido de la puerta al cerrarse?','No recuerdo nada.','Te recuerdo a ti.','Por ahora, «nada» es una respuesta aceptable.','Entonces sabes que ya te había hablado.'],
     2:['EL AGUA EN LAS PAREDES','YO','El pasillo huele a lluvia. Oyes agua moviéndose detrás de una pared que hace un momento estaba seca.','Sigue el sonido.','Sigue caminando.','Ahora el sonido te sigue a ti.','Cuentas tus pasos para ahogar el ruido. El ruido empieza a contarlos también.'],
@@ -66,6 +108,21 @@
    }
   }
  };
+ function getInterlude(n, flags, fallback){
+  const locale=root.ContinuanceI18n?.getLocale?.()||'en';
+  const pages=DATA[locale]?.interludes?.[n];
+  if(!pages)return fallback;
+  return pages.map((item,i)=>{
+   if(typeof item==='string')return item;
+   if(n===1&&i===1)return flags.warning?item.warning:item.default;
+   if(n===1&&i===2)return flags.hidden?item.hidden:item.default;
+   if(n===2&&i===1)return flags.record?item.record:item.default;
+   if(n===2&&i===3)return flags.hidden&&flags.record?item.hidden:item.default;
+   if(n===3&&i===1)return flags.precise?item.precise:item.default;
+   if(n===3&&i===2)return flags.hidden&&flags.record&&flags.precise?item.hidden:item.default;
+   return item.default||fallback[i];
+  });
+ }
  function get(kind, n, fallback){
   const locale=root.ContinuanceI18n?.getLocale?.()||'en';
   const translated=DATA[locale]?.[kind]?.[n];
@@ -74,6 +131,7 @@
  root.ContinuanceStoryI18n=Object.freeze({
   getBetweenTrial:(n,fallback)=>get('betweenTrials',n,fallback),
   getBetweenChapter:(n,fallback)=>get('betweenChapters',n,fallback),
+  getInterlude,
   coverage:()=>Object.fromEntries(Object.entries(DATA).map(([locale,tables])=>[locale,{
    betweenTrials:Object.keys(tables.betweenTrials).length,
    betweenChapters:Object.keys(tables.betweenChapters).length
