@@ -104,14 +104,14 @@ function main(args) {
   if (args.includes('--write')) {
     const output = path.join(ROOT, 'locales', 'inventory.candidates.json');
     fs.mkdirSync(path.dirname(output), { recursive: true });
-    fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\\n');
-    process.stdout.write('Wrote ' + path.relative(ROOT, output) + '\\n');
+    fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
+    process.stdout.write('Wrote ' + path.relative(ROOT, output) + '\n');
   } else {
     process.stdout.write(JSON.stringify({
       files: report.files,
       uniqueCandidateCount: report.uniqueCandidateCount,
       sample: report.candidates.slice(0, 25)
-    }, null, 2) + '\\n');
+    }, null, 2) + '\n');
   }
 }
 
