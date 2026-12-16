@@ -20,6 +20,7 @@
     complete:"Trois verrous. Trois preuves. Tu n’as pas deviné pour sortir.",released:"Verrou libéré. Le prochain sas attend."
    },
    trial2:{
+    progressLabel:"COMPOSANTS EXAMINÉS",chamber:"CHAMBRE",lock:"VERROU",ready:"PRÊT",continue:"CONTINUER",
     title:"EAU PROFONDE",heading:"LE SYSTÈME OBÉIT.",
     intro:"La porte se verrouille derrière toi. L’eau froide monte autour de tes chevilles. Sept commandes se trouvent derrière une grille de protection. Un clavier clignote au-dessus. Une marque de niveau et une date sont gravées dans la vitre. À côté, une inscription plus petite : JE PENSAIS QU’IL L’OUVRIRAIT POUR ELLE.",
     speaker:"« L’eau suit un parcours. Comprends-le, ou tu te noieras ici. » Un silence. « Quelqu’un m’a demandé un jour d’arrêter le test. Je ne savais pas s’il parlait pour lui-même. »",
@@ -108,6 +109,7 @@
     complete:"Tres cerraduras. Tres pruebas. No adivinaste para salir.",released:"Cerradura liberada. La siguiente cámara espera."
    },
    trial2:{
+    progressLabel:"COMPONENTES INSPECCIONADOS",chamber:"CÁMARA",lock:"CERRADURA",ready:"LISTO",continue:"CONTINUAR",
     title:"AGUA ALTA",heading:"EL SISTEMA OBEDECE.",
     intro:"La puerta se cierra tras de ti. El agua fría te cubre los tobillos. Siete controles están detrás de una rejilla protectora. Sobre ellos parpadea un teclado. En el cristal hay una marca de altura y una fecha grabadas. A su lado, con letra más pequeña: PENSÉ QUE ÉL LA ABRIRÍA POR ELLA.",
     speaker:"«El agua sigue una ruta. Descúbrela o te ahogarás aquí». Hace una pausa. «Alguien me pidió una vez que detuviera la prueba. No supe si hablaba por sí mismo».",
