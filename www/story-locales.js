@@ -6,6 +6,30 @@
  'use strict';
  const DATA={
   fr:{
+   trial2:{
+    title:"EAU PROFONDE",heading:"LE SYSTÈME OBÉIT.",
+    intro:"La porte se verrouille derrière toi. L’eau froide monte autour de tes chevilles. Sept commandes se trouvent derrière une grille de protection. Un clavier clignote au-dessus. Une marque de niveau et une date sont gravées dans la vitre. À côté, une inscription plus petite : JE PENSAIS QU’IL L’OUVRIRAIT POUR ELLE.",
+    speaker:"« L’eau suit un parcours. Comprends-le, ou tu te noieras ici. » Un silence. « Quelqu’un m’a demandé un jour d’arrêter le test. Je ne savais pas s’il parlait pour lui-même. »",
+    system:"SYSTÈME HYDRAULIQUE",status:"NIVEAU DES CHEVILLES",
+    inspect:"Examine chaque composant pour suivre le sens de circulation. Les sept chiffres gravés forment le code de sortie dans le même ordre.",
+    tap:"TOUCHER POUR EXAMINER",sequence:"ORDRE DES COMMANDES",
+    logic:"Commence par le collecteur d’entrée. Suis les flèches décrites lors de l’examen de chaque composant. Le drain final doit être en dernier. Note les sept chiffres gravés dans l’ordre. Les petits numéros à côté des commandes sont des repères d’interface, pas les chiffres gravés.",
+    aria:"Séquence hydraulique à sept chiffres",submit:"ENVOYER LA SÉQUENCE",
+    record:"Un billet de maintenance plié est coincé derrière le manomètre. SUJET 13 / CYCLE PRÉCÉDENT. La date précède l’accident dont tu te souviens.",
+    denied:"ACCÈS REFUSÉ // MONTÉE DES EAUX",
+    evidenceTitle:"ÉPREUVE II // EAU PROFONDE",
+    evidenceText:"Sept commandes hydrauliques reliées ont été suivies, du collecteur d’entrée au drain final. Séquence finale : 7294183.",
+    architect:"Tu as compris la différence entre posséder des chiffres et comprendre leur ordre.",
+    info:[
+     ["Collecteur d’entrée","La première vanne porte le chiffre 7. Sa flèche pointe vers le FILTRE. Une note griffonnée : COMMENCE LÀ OÙ L’EAU ENTRE."],
+     ["Boîtier du filtre","Marqué 2. Le filtre alimente le RÉGULATEUR DE PRESSION, jamais le drain."],
+     ["Régulateur de pression","Marqué 9. Une flèche en laiton relie le régulateur au DÉRIVATION."],
+     ["Commande de dérivation","Marquée 4. La dérivation redirige le flux vers le RÉSERVOIR."],
+     ["Jauge du réservoir","Marquée 1. Une ligne gravée relie le réservoir à la VANNE DE LIBÉRATION. Un coin de papier dépasse derrière la jauge. Examine-la de nouveau pour le récupérer."],
+     ["Vanne de libération","Marquée 8. Sa sortie mène au DRAIN FINAL."],
+     ["Drain final","Marqué 3. Un avertissement : CE DOIT ÊTRE LA DERNIÈRE COMMANDE."]
+    ]
+   },
    interludes:{
     1:[
      "La porte s’ouvre lorsque tu appuies sur la plaque sous la poignée. Tu tirais dessus. Le haut-parleur dit : « Tu as fait la même chose la dernière fois. » Tu demandes ce qu’il veut dire. Il ne répond pas.",
@@ -57,6 +81,30 @@
    }
   },
   es:{
+   trial2:{
+    title:"AGUA ALTA",heading:"EL SISTEMA OBEDECE.",
+    intro:"La puerta se cierra tras de ti. El agua fría te cubre los tobillos. Siete controles están detrás de una rejilla protectora. Sobre ellos parpadea un teclado. En el cristal hay una marca de altura y una fecha grabadas. A su lado, con letra más pequeña: PENSÉ QUE ÉL LA ABRIRÍA POR ELLA.",
+    speaker:"«El agua sigue una ruta. Descúbrela o te ahogarás aquí». Hace una pausa. «Alguien me pidió una vez que detuviera la prueba. No supe si hablaba por sí mismo».",
+    system:"SISTEMA HIDRÁULICO",status:"A LA ALTURA DE LOS TOBILLOS",
+    inspect:"Inspecciona cada componente para seguir la dirección del flujo. Los siete dígitos grabados forman el código de salida en ese mismo orden.",
+    tap:"TOCA PARA INSPECCIONAR",sequence:"SECUENCIA DE CONTROLES",
+    logic:"Empieza por el colector de entrada. Sigue las flechas descritas al inspeccionar cada componente. El drenaje final debe ir al último. Anota los siete dígitos grabados en orden. Los números pequeños junto a cada control son etiquetas de interfaz, no los dígitos grabados.",
+    aria:"Secuencia hidráulica de siete dígitos",submit:"ENVIAR SECUENCIA",
+    record:"Hay una nota de mantenimiento doblada detrás del indicador. SUJETO 13 / CICLO ANTERIOR. La fecha es anterior al accidente que recuerdas.",
+    denied:"ACCESO DENEGADO // SUBIDA DEL AGUA",
+    evidenceTitle:"PRUEBA II // AGUA ALTA",
+    evidenceText:"Se rastrearon siete controles hidráulicos conectados, desde el colector de entrada hasta el drenaje final. Secuencia final: 7294183.",
+    architect:"Has descubierto la diferencia entre tener números y comprender su orden.",
+    info:[
+     ["Colector de entrada","La primera válvula lleva el número 7. Su flecha apunta al FILTRO. Una nota rayada: EMPIEZA DONDE ENTRA EL AGUA."],
+     ["Carcasa del filtro","Marcada con un 2. El filtro alimenta el REGULADOR DE PRESIÓN, nunca el desagüe."],
+     ["Regulador de presión","Marcado con un 9. Una flecha de latón conecta el regulador con el DESVÍO."],
+     ["Control de desvío","Marcado con un 4. El desvío redirige el flujo al DEPÓSITO."],
+     ["Indicador del depósito","Marcado con un 1. Una línea grabada conecta el depósito con la VÁLVULA DE LIBERACIÓN. Sobresale una esquina de papel detrás del indicador. Vuelve a inspeccionarlo para recuperarla."],
+     ["Válvula de liberación","Marcada con un 8. Su salida conduce al DRENAJE FINAL."],
+     ["Drenaje final","Marcado con un 3. Una advertencia: ESTE DEBE SER EL ÚLTIMO CONTROL."]
+    ]
+   },
    interludes:{
     1:[
      "La puerta se abre cuando pulsas la placa bajo el tirador. Tú estabas tirando de ella. El altavoz dice: «Hiciste lo mismo la última vez». Preguntas qué quiere decir. No responde.",
@@ -132,6 +180,7 @@
   getBetweenTrial:(n,fallback)=>get('betweenTrials',n,fallback),
   getBetweenChapter:(n,fallback)=>get('betweenChapters',n,fallback),
   getInterlude,
+  getTrial:(n,fallback)=>get('trial'+n,fallback),
   coverage:()=>Object.fromEntries(Object.entries(DATA).map(([locale,tables])=>[locale,{
    betweenTrials:Object.keys(tables.betweenTrials).length,
    betweenChapters:Object.keys(tables.betweenChapters).length
