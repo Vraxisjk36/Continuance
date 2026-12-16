@@ -55,7 +55,7 @@ assert.equal(esPrecise.length,4); // Trial III interlude has four source pages.
 assert.ok(esPrecise[1].startsWith('Notaste'));
 assert.ok(esPrecise[2].startsWith('Tres golpes'));
 const esDefault=Array.from(api.getInterlude(3,{precise:false,hidden:false,record:false},englishInterlude));
-assert.ok(esDefault[1].startsWith('Una fina'));
+assert.ok(esDefault[1].startsWith('Una tira')); // Match the Spanish default branch.
 assert.ok(esDefault[2].startsWith('El pasillo'));
 assert.equal(api.getInterlude(4,{},englishInterlude),englishInterlude);
 locale='fr';
