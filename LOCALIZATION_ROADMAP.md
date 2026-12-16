@@ -25,6 +25,9 @@ The first localization foundation is now in place on the working branch:
 - Kept French and Spanish visible as in-preparation but disabled; neither is falsely presented as fully translated.
 - Added the runtime to both the repository root and the Capacitor `www` build directory.
 - Added a Node-based smoke test for locale detection, fallback behavior and release availability.
+- Added `npm run localization:inventory` to scan the root and Capacitor `www` HTML sources for candidate JavaScript strings, recording source file, line and nearest detected function.
+- Added `npm run localization:inventory:write` to write a reviewable candidate report to `locales/inventory.candidates.json`.
+- The inventory is intentionally a candidate list, not proof of complete coverage: dynamic templates, DOM-generated copy, puzzle datasets and narrative variants still require manual classification and QA.
 
 **Current release reality:** English remains the only selectable game language. French and Spanish translation, narrative extraction, locale-specific puzzle content and full trial QA are still outstanding. This is infrastructure work, not a completed multilingual release.
 
