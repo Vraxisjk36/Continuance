@@ -23,6 +23,6 @@ assert.equal(api.getBetweenChapter(3,englishChapter)[0].startsWith('Las luces'),
 assert.deepEqual(api.getBetweenTrial(4,englishTrial),englishTrial);
 assert.deepEqual(api.getBetweenChapter(4,englishChapter),englishChapter);
 const coverage=api.coverage();
-assert.equal(coverage.fr.betweenTrials,6);
-assert.equal(coverage.es.betweenChapters,6);
+assert.equal(coverage.fr.betweenTrials,9);
+assert.equal(coverage.es.betweenChapters,9);
 process.stdout.write('Narrative localization tests passed.\\n');
