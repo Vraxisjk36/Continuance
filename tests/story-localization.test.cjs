@@ -87,4 +87,8 @@ assert.deepEqual(api.getTrialPhase(2,{fallback:true}),{fallback:true});
 const coverage=api.coverage();
 assert.equal(coverage.fr.betweenTrials,12);
 assert.equal(coverage.es.betweenChapters,12);
+assert.equal(coverage.fr.interludes,3);
+assert.equal(coverage.es.interludes,3);
+assert.equal(coverage.fr.trial2,1);
+assert.equal(coverage.es.trial2phase,1);
 process.stdout.write('Narrative localization tests passed.\\n');
