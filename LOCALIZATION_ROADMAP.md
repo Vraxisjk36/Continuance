@@ -30,12 +30,12 @@ The first localization foundation is now in place on the working branch:
 - The inventory is intentionally a candidate list, not proof of complete coverage: dynamic templates, DOM-generated copy, puzzle datasets and narrative variants still require manual classification and QA.
 - Added focused scanner tests for comment exclusion, URL/asset filtering, template classification, source ownership, line offsets and duplicate aggregation.
 - Combined the runtime, inventory and narrative-resource smoke tests under `npm run test:localization`.
-- Extracted the first three between-trial interval scenes and their five-page chapter sequences into `story-locales.js`, mirrored to `www/story-locales.js`.
-- Added French and Spanish translations for those three narrative intervals, including scene titles, Architect/Self labels, dialogue choices, responses and chapter pages.
+- Extracted the first nine between-trial interval scenes and their five-page chapter sequences into `story-locales.js`, mirrored to `www/story-locales.js`.
+- Added French and Spanish translations for those nine narrative intervals, including scene titles, Architect/Self labels, dialogue choices, responses and chapter pages.
 - Wired the interval renderer to request locale-specific content with canonical English fallback. Existing progression flags, choice IDs, scene order and puzzle logic remain unchanged.
 - Added automated tests for French/Spanish lookup, English fallback, expected content lengths, and ensuring returned data does not mutate the English source arrays.
 
-**Current release reality:** English remains the only selectable game language. French and Spanish translation outside the first three interval scenes, remaining narrative extraction, locale-specific puzzle content and full trial QA are still outstanding. This is infrastructure work, not a completed multilingual release.
+**Current release reality:** English remains the only selectable game language. French and Spanish translation outside the first nine interval scenes, remaining narrative extraction, locale-specific puzzle content and full trial QA are still outstanding. This is infrastructure work, not a completed multilingual release.
 
 ## Localization scope
 
