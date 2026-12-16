@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { scanStrings, buildReport, inlineScript, lineAt } = require('./localization-inventory.cjs');
+const { scanStrings, buildReport, inlineScript, lineAt, scriptLineOffset } = require('./localization-inventory.cjs');
 
 const source = [
   'function menu() {',
