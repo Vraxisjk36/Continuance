@@ -181,6 +181,7 @@
   getBetweenChapter:(n,fallback)=>get('betweenChapters',n,fallback),
   getInterlude,
   getTrial:(n,fallback)=>get('trial'+n,fallback),
+  getTrialValue:(n,key,fallback)=>get('trial'+n,{})?.[key]??fallback,
   coverage:()=>Object.fromEntries(Object.entries(DATA).map(([locale,tables])=>[locale,{
    betweenTrials:Object.keys(tables.betweenTrials).length,
    betweenChapters:Object.keys(tables.betweenChapters).length
