@@ -52,13 +52,13 @@ function scanStrings(js, file) {
     while (i < js.length) {
       const c = js[i++];
       if (escaped) { value += c; escaped = false; continue; }
-      if (c === '\\\\') { value += c; escaped = true; continue; }
+      if (c.charCodeAt(0) === 92) { value += c; escaped = true; continue; }
       if (quote === '\x60' && c === '$' && js[i] === '{') interpolated = true;
       if (c === quote) break;
       value += c;
     }
     const normalized = value.replace(/\s+/g, ' ').trim();
-    if (normalized.length >= 2 && !/^(https?:|data:|\\.\\.?\\/|#[\\w-]+$)/i.test(normalized)) {
+    if (normalized.length >= 2 && !/^(https?:|data:|#)/i.test(normalized) && !normalized.startsWith('./') && !normalized.startsWith('../')) {
       found.push({
         file,
         line: lineAt(js, start),
