@@ -15,6 +15,19 @@ Base: `feature/puzzle-trial-rebuild`
 
 Do not expose a language as selectable until its complete in-scope content has been translated and QA-approved. A partially translated language must not be presented as complete.
 
+## Implementation status
+
+The first localization foundation is now in place on the working branch:
+
+- Added a shared locale runtime with stable locale identifiers and English fallback.
+- Added first-launch device-language detection, restricted to release-ready locales.
+- Added a language preference control to Settings and persisted it inside the existing settings object.
+- Kept French and Spanish visible as in-preparation but disabled; neither is falsely presented as fully translated.
+- Added the runtime to both the repository root and the Capacitor `www` build directory.
+- Added a Node-based smoke test for locale detection, fallback behavior and release availability.
+
+**Current release reality:** English remains the only selectable game language. French and Spanish translation, narrative extraction, locale-specific puzzle content and full trial QA are still outstanding. This is infrastructure work, not a completed multilingual release.
+
 ## Localization scope
 
 Every player-facing string must be covered, including:
