@@ -51,7 +51,7 @@ assert.equal(esRecord.length,5);
 assert.ok(esRecord[1].startsWith('Conservaste'));
 assert.ok(esRecord[3].startsWith('Tres golpes'));
 const esPrecise=Array.from(api.getInterlude(3,{precise:true,hidden:true,record:true},englishInterlude));
-assert.equal(esPrecise.length,5);
+assert.equal(esPrecise.length,4); // Trial III interlude has four source pages.
 assert.ok(esPrecise[1].startsWith('Notaste'));
 assert.ok(esPrecise[2].startsWith('Tres golpes'));
 const esDefault=Array.from(api.getInterlude(3,{precise:false,hidden:false,record:false},englishInterlude));
