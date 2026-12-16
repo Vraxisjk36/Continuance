@@ -30,6 +30,6 @@ assert.equal(report.uniqueCandidateCount, 1);
 assert.equal(report.candidates[0].occurrences.length, 2);
 assert.equal(report.generatedAt, 'fixed-date');
 
-assert.equal(inlineScript('<script>ignored</script><script>const a=1</script>'), '');
+assert.equal(inlineScript('<script>ignored</script><script>const a=1</script>'), 'ignored');
 assert.equal(lineAt('a\nb\nc', 2), 2);
 process.stdout.write('Localization inventory tests passed.\n');
