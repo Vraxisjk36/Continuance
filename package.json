@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "sync:android": "cap sync android",
-    "test:localization": "node tests/localization.test.cjs",
+    "test:localization": "node tests/localization.test.cjs && node scripts/localization-inventory.test.cjs",
     "localization:inventory": "node scripts/localization-inventory.cjs",
     "localization:inventory:write": "node scripts/localization-inventory.cjs --write",
     "test:localization-inventory": "node scripts/localization-inventory.test.cjs"
