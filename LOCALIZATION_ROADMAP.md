@@ -32,6 +32,7 @@ The first localization foundation is now in place on the working branch:
 - Combined the runtime, inventory and narrative-resource smoke tests under `npm run test:localization`.
 - Added a distribution guard to `npm run test:localization`: it verifies that root and Capacitor locale resources stay byte-identical, compiles every inline game script in both HTML distributions, and asserts French and Spanish remain disabled until their release gates pass.
 - Expanded narrative tests to cover Spanish interlude branches for the retained service record, hidden voice, missing witness name and default paths.
+- Expanded the narrative coverage report to expose interlude and Trial II resource counts, and added assertions for the expected French/Spanish counts.
 - Extracted the all twelve between-trial interval scenes and their five-page chapter sequences into `story-locales.js`, mirrored to `www/story-locales.js`.
 - Added French and Spanish translations for all twelve narrative intervals, including scene titles, Architect/Self labels, dialogue choices, responses and chapter pages.
 - Wired the interval renderer to request locale-specific content with canonical English fallback. Existing progression flags, choice IDs, scene order and puzzle logic remain unchanged.
