@@ -2,7 +2,7 @@ name: Continuance expanded signed AAB
 on:
   workflow_dispatch:
   push:
-    branches: [feature/puzzle-trial-rebuild]
+    branches: [feature/puzzle-trial-rebuild, feature/multilingual-closed-test]
     paths: [.github/workflows/expanded-signed-aab.yml]
 jobs:
   release:
