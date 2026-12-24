@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/puzzle-trial-rebuild, feature/multilingual-closed-test]
-    paths: [.github/workflows/expanded-signed-aab.yml, www/index.html, tests/current-renderer-smoke.cjs]
+    paths: [.github/workflows/expanded-signed-aab.yml, www/index.html, www/Continuance_v3_13_0.html, tests/current-renderer-smoke.cjs]
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -25,6 +25,8 @@ jobs:
           echo "Using Android SDK at $ANDROID_HOME"
       - name: Install dependencies
         run: npm install
+      - name: Install uploaded game source
+        run: cp www/Continuance_v3_13_0.html www/index.html
       - name: Run localization regression tests
         run: npm run test:localization
       - name: Encode soundtrack and verify current game
@@ -86,8 +88,8 @@ jobs:
                   minSdk 24
                   targetSdk 36
                   applicationId "com.Contiuance2.myapp"
-                  versionCode 5
-                  versionName "3.0.2"
+                  versionCode 6
+                  versionName "3.13.0"
               }
               signingConfigs {
                   continuanceRelease {
@@ -131,6 +133,6 @@ jobs:
       - name: Upload signed AAB
         uses: actions/upload-artifact@v4
         with:
-          name: continuance-expanded-v3.0.2-signed-aab
+          name: continuance-expanded-v3.13.0-signed-aab
           path: android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
