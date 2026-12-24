@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/puzzle-trial-rebuild, feature/multilingual-closed-test]
-    paths: [.github/workflows/expanded-signed-aab.yml, www/index.html, www/Continuance_v3_13_0.html, tests/current-renderer-smoke.cjs]
+    paths: [.github/workflows/expanded-signed-aab.yml, www/index.html, www/Continuance_v3_13_0.html, tests/current-renderer-smoke.cjs, tools/package-pcm-score.py]
 jobs:
   release:
     runs-on: ubuntu-latest
