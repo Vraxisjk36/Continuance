@@ -12,6 +12,6 @@ html=root/'www'/'index.html'
 s=html.read_text()
 import re
 s,n=re.subn(r"(audio/chamber-[^\n]{0,150}?)\.ogg",r"\1.wav",s)
-assert n, 'Soundtrack reference not found'
+assert n or re.search(r"audio/chamber-[^\n]{0,150}?\.wav",s), 'Soundtrack reference not found'
 html.write_text(s)
 print('PCM soundtrack bytes:',sum(p.stat().st_size for p in audio.glob('*.wav')))
